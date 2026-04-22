@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-neon-cyan: #00f3ff;
+  --color-neon-magenta: #ff00ff;
+  --color-neon-lime: #39ff14;
+  --color-neon-yellow: #fff01f;
+  --color-dark-bg: #050505;
+  --color-dark-card: #111111;
+  --color-dark-border: #222222;
+
+  --shadow-neon-cyan: 0 0 10px #00f3ff, 0 0 20px rgba(0, 243, 255, 0.3);
+  --shadow-neon-magenta: 0 0 10px #ff00ff, 0 0 20px rgba(255, 0, 255, 0.3);
+  --shadow-neon-lime: 0 0 10px #39ff14, 0 0 20px rgba(57, 255, 20, 0.3);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-dark-bg);
+    color: white;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+}
+
+.neon-border-cyan {
+  border: 1px solid var(--color-neon-cyan);
+  box-shadow: var(--shadow-neon-cyan);
+}
+
+.neon-border-magenta {
+  border: 1px solid var(--color-neon-magenta);
+  box-shadow: var(--shadow-neon-magenta);
+}
+
+.neon-border-lime {
+  border: 1px solid var(--color-neon-lime);
+  box-shadow: var(--shadow-neon-lime);
+}
+
+.neon-text-cyan {
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+.neon-text-magenta {
+  color: var(--color-neon-magenta);
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+}
+
+.neon-text-lime {
+  color: var(--color-neon-lime);
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+.glass-panel {
+  background: rgba(17, 17, 17, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes pulse-cyan {
+  0%, 100% { box-shadow: 0 0 10px #00f3ff, 0 0 20px rgba(0, 243, 255, 0.3); }
+  50% { box-shadow: 0 0 20px #00f3ff, 0 0 40px rgba(0, 243, 255, 0.5); }
+}
+
+.animate-pulse-cyan {
+  animation: pulse-cyan 2s infinite;
+}
